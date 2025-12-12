@@ -1,0 +1,10 @@
+# Configuration for AI Finance Assistant
+
+default_currency: USD
+portfolio_db_path: data/portfolio.sqlite
+vector_db_type: faiss
+rag_index_path: rag/index.db
+api_rate_limit_per_minute: 60
+ui:
+  theme: light
+  default_view: portfolio

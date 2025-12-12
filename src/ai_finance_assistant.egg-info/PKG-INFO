@@ -1,0 +1,9 @@
+Metadata-Version: 2.4
+Name: ai_finance_assistant
+Version: 0.1.0
+Requires-Dist: streamlit
+Requires-Dist: openai
+Requires-Dist: python-dotenv
+Requires-Dist: yfinance
+Requires-Dist: langchain
+Dynamic: requires-dist
