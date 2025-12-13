@@ -1,6 +1,10 @@
 README.md
 setup.py
 src/agents/__init__.py
+src/agents/base_agent.py
+src/agents/finance_qna_agent.py
+src/agents/market_analysis_agent.py
+src/agents/portfolio_analysis_agent.py
 src/ai_finance_assistant.egg-info/PKG-INFO
 src/ai_finance_assistant.egg-info/SOURCES.txt
 src/ai_finance_assistant.egg-info/dependency_links.txt
@@ -14,6 +18,7 @@ src/data/__init__.py
 src/data/store.py
 src/rag/__init__.py
 src/rag/build_chroma_index.py
+src/rag/retriever.py
 src/utils/__init__.py
 src/utils/helpers.py
 src/utils/rss_fetcher.py
@@ -21,3 +26,7 @@ src/web_app/__init__.py
 src/web_app/app.py
 src/workflow/__init__.py
 tests/test_data_store.py
+tests/test_finance_qna_agent.py
+tests/test_market_analysis_agent.py
+tests/test_portfolio_analysis_agent.py
+tests/test_retriever.py

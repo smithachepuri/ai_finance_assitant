@@ -1,28 +1,29 @@
-import os
-import sqlite3
-from config.settings import DB_PATH
-
-# Ensure the directory for DB exists
-def ensure_db_dir():
-    db_dir = os.path.dirname(DB_PATH)
-    if db_dir and not os.path.exists(db_dir):
-        os.makedirs(db_dir)
+import os, sqlite3
+from src.config.settings import DB_PATH
 
 def init_db():
-    ensure_db_dir()
+    if os.path.exists(DB_PATH):
+        os.remove(DB_PATH)
     conn = sqlite3.connect(DB_PATH)
-    cursor = conn.cursor()
-    cursor.execute(
-        "CREATE TABLE IF NOT EXISTS portfolio (id INTEGER PRIMARY KEY AUTOINCREMENT, symbol TEXT, shares REAL)"
-    )
+    conn.execute("""
+        CREATE TABLE IF NOT EXISTS portfolio (
+            symbol TEXT PRIMARY KEY,
+            shares REAL
+        )
+    """)
     conn.commit()
     conn.close()
 
 def get_portfolio():
-    ensure_db_dir()
     conn = sqlite3.connect(DB_PATH)
     cursor = conn.cursor()
-    cursor.execute("SELECT symbol, shares FROM portfolio")
+    cursor.execute("SELECT symbol, shares FROM portfolio;")
     rows = cursor.fetchall()
     conn.close()
-    return [{"symbol": r[0], "shares": r[1]} for r in rows]
+    return [{"symbol": s, "shares": sh} for s, sh in rows]
+
+def add_portfolio_entry(symbol: str, shares: float):
+    conn = sqlite3.connect(DB_PATH)
+    conn.execute("INSERT OR REPLACE INTO portfolio (symbol, shares) VALUES (?, ?);", (symbol, shares))
+    conn.commit()
+    conn.close()

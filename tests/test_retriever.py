@@ -1,8 +1,6 @@
-from rag.retriever import get_chroma_retriever
-from config.settings import DB_PATH
-
+from src.rag.retriever import get_chroma_retriever
 
 def test_retriever_basic():
-    retriever = get_chroma_retriever()
-    docs = retriever.retrieve("What is inflation?")
+    retriever = get_chroma_retriever(persist_directory=None)
+    docs = retriever.get_relevant_documents("What is inflation?")
     assert isinstance(docs, list)

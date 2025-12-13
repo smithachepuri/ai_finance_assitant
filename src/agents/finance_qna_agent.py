@@ -34,7 +34,9 @@ class FinanceQnAAgent(BaseAgent):
 
         # Retrieve relevant documents from Chroma
         retriever = self.retriever
-        docs = retriever.vectordb.similarity_search(user_input, k=retriever.k)
+        #docs = retriever.vectordb.similarity_search(user_input, k=retriever.k)
+        docs = retriever.get_relevant_documents(user_input)
+
 
         # Prepare a simple prompt: include retrieved text before asking the LLM
         context_text = "\n\n---\n\n".join([doc.page_content for doc in docs])

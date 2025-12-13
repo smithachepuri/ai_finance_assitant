@@ -1,23 +1,21 @@
 from langchain_openai import OpenAIEmbeddings
-from langchain_chroma.vectorstores import Chroma
-from config.settings import OPENAI_API_KEY
+from langchain_chroma import Chroma
+from src.config.settings import OPENAI_API_KEY
 
-class ChromaRetrieverWrapper:
-    def __init__(self, persist_dir="vector_db_chroma", k=5):
-        self.embeddings = OpenAIEmbeddings(openai_api_key=OPENAI_API_KEY)
-        self.vectordb = Chroma(
-            persist_directory=persist_dir,
-            embedding_function=self.embeddings
-        )
-        self.k = k
+def get_chroma_retriever(persist_directory: str = "vector_db_chroma", k: int = 5):
+    """
+    Return a Chroma retriever using a local vector store.
+    If persist_directory is None, it will build an in-memory index.
+    """
 
-    def retrieve(self, query):
-        # prefer the official method if available
-        try:
-            return self.vectordb.as_retriever(search_kwargs={"k": self.k}).get_relevant_documents(query)
-        except AttributeError:
-            # fallback to raw similarity search
-            return self.vectordb.similarity_search(query, k=self.k)
+    # Initialize embeddings
+    embeddings = OpenAIEmbeddings(openai_api_key=OPENAI_API_KEY)
 
-def get_chroma_retriever(k=5):
-    return ChromaRetrieverWrapper(k=k)
+    # Initialize Chroma for local use (no server)
+    vectordb = Chroma(
+        persist_directory=persist_directory,
+        embedding_function=embeddings,
+    )
+
+    # Wrap in a retriever
+    return vectordb.as_retriever(search_kwargs={"k": k})
