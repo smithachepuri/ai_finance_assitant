@@ -1,0 +1,17 @@
+.venv/
+venv/
+__pycache__/
+*.pyc
+.env
+chroma_db/
+*.egg-info/
+.pytest_cache/
+.coverage
+htmlcov/
+.DS_Store
+build/
+dist/
+# Personal scratch notes, not part of the project
+scott@kaplans.com
+# Duplicate of docs/architecture-workflow.png
+/finance_assistant.png

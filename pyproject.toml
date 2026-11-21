@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ai-finance-assistant"
+version = "1.0.0"
+description = "Multi-agent AI Finance Assistant for personalized financial education"
+readme = "README.md"
+requires-python = ">=3.10,<3.14"
+license = {text = "MIT"}
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+addopts = "--cov=src --cov-report=term-missing --cov-fail-under=70 -v"
+
+[tool.coverage.run]
+omit = ["src/web_app/app.py"]

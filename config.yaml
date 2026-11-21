@@ -1,0 +1,27 @@
+# AI Finance Assistant - Configuration
+# Override with environment variables (e.g., OPENAI_API_KEY, LLM_PROVIDER)
+
+paths:
+  data_dir: data
+  knowledge_base_dir: data/knowledge_base
+  chroma_persist_dir: chroma_db
+
+llm:
+  provider: OPENAI  # OPENAI | GOOGLE | ANTHROPIC
+  openai_model: gpt-4o-mini
+  google_model: gemini-1.5-flash
+  anthropic_model: claude-sonnet-4-20250514
+  temperature: 0.3
+
+market_data:
+  cache_ttl_seconds: 300
+  # alpha_vantage_api_key set via ALPHA_VANTAGE_API_KEY env
+
+rag:
+  top_k: 5
+  similarity_threshold: 0.7
+  collection_name: finance_education
+
+logging:
+  level: INFO
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
