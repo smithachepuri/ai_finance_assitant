@@ -1,6 +1,6 @@
 # AI Finance Assistant
 
-A production-ready multi-agent AI system for personalized financial education. Built with LangGraph, RAG, and real-time market data integration.
+A multi-agent AI system for personalized financial education. Built with LangGraph, RAG, and real-time market data integration.
 
 ## Features
 
@@ -10,9 +10,6 @@ A production-ready multi-agent AI system for personalized financial education. B
 - **Conversational Interface**: Streamlit app with chat, portfolio dashboard, and market overview
 - **Regulatory Compliance**: Clear disclaimers distinguishing education from financial advice
 - **Configuration**: YAML + environment variables; proper error handling and logging
-
-For a **submission checklist** mapping to guidelines and evaluation criteria, see [SUBMISSION_CHECKLIST.md](SUBMISSION_CHECKLIST.md).  
-For **project milestones** status (what’s done from the original plan), see [MILESTONES.md](MILESTONES.md).
 
 ## Architecture Overview
 
@@ -249,72 +246,6 @@ Tools: `get_stock_quote`, `get_market_overview`, `ask_finance_question`
 - **Knowledge base empty**: Run `python scripts/build_knowledge_base.py` once; ensure `data/knowledge_base` exists if you use custom articles.
 - **Market data errors**: Check network; yFinance may rate-limit. Optional: set `ALPHA_VANTAGE_API_KEY` for an alternate source.
 - **ChromaDB errors**: Ensure `CHROMA_PERSIST_DIR` is writable; delete the directory to rebuild the vector store.
-
-## Demo Video Guide (5–10 minutes)
-
-A short demo video is required for submission. Record your screen while using the app and cover the use cases below. Upload the video (e.g. Loom, YouTube unlisted, or your course platform) and add the link here: **\[Demo video link\]**.
-
-### Features to demo
-
-| Feature | What to show |
-|--------|----------------|
-| **Multi-tab interface** | Sidebar: Chat, Market Overview, Portfolio Dashboard. |
-| **Multi-turn chat with different agents** | Ask 2–3 questions that route to different agents; point out “Answered by: &lt;Agent&gt;”. |
-| **RAG / knowledge base** | Ask a concept question; briefly mention answers are grounded in the knowledge base. |
-| **Real-time market data** | Market Overview tab (indices) + a stock quote; optionally ask in Chat “What is AAPL trading at?”. |
-| **Portfolio analysis** | Portfolio Dashboard: holdings table, allocation chart, P&amp;L; then in Chat ask to analyze the portfolio. |
-| **Goal planning (risk-aware)** | Ask a goal question (e.g. retirement or emergency fund); show the answer considers risk/time horizon. |
-| **Disclaimer** | Show the educational disclaimer on a response. |
-
-### Use cases and what to record
-
-**1. Opening and interface (≈30 s)**  
-- Start the app: `streamlit run app.py`.  
-- Show the sidebar and the three tabs: **💬 Chat**, **📈 Market Overview**, **📊 Portfolio Dashboard**.  
-- Say you’ll show multi-agent chat, market data, portfolio analysis, and goal planning.
-
-**2. Multi-turn conversations with different agents (≈2–3 min)**  
-- **Chat tab.** Ask: *“What is dollar-cost averaging?”*  
-  - Wait for the answer. Point out it’s from **Finance Q&A** (see “Answered by: Finance Q&A”).  
-- Ask: *“What is AAPL trading at?”*  
-  - Point out this goes to **Market Analysis** and the answer can include current price.  
-- Ask: *“How should I think about saving for retirement if I’m risk-averse?”*  
-  - Point out **Goal Planning** (and that risk appetite is considered).  
-- Ask: *“How should I interpret earnings reports as a long-term investor?”* or *“How does Fed policy affect markets?”*  
-  - Point out **News Synthesizer** – it explains how to evaluate financial news and avoid reacting to headlines.
-- Optionally ask one more: *“Explain Roth IRA vs Traditional IRA”* → **Tax Education** agent.  
-- Mention that the router picks the right agent automatically and answers are grounded in the knowledge base (RAG).
-
-**3. Market data integration (≈1–1.5 min)**  
-- Switch to **📈 Market Overview**.  
-- Show the indices (S&P 500, Dow, Nasdaq, etc.) and any metrics.  
-- In “Get a Quote”, type a symbol (e.g. **MSFT** or **AAPL**) and show the quote.  
-- Optional: go back to **Chat** and ask *“What’s the current price of MSFT?”* and show the answer uses live data.
-
-**4. Portfolio analysis (≈1.5–2 min)**  
-- Switch to **📊 Portfolio Dashboard**.  
-- Show the default (or your) holdings table and the **Allocation** pie chart.  
-- Point out **Total Value**, **Total Gain/Loss**, and **Holdings** metrics.  
-- Optional: open “Edit Portfolio Holdings”, add or change one holding, click **Update Portfolio**, and show the updated table/chart.  
-- Go to **Chat** and ask: *“Analyze my portfolio”* or *“Is my portfolio diversified?”*  
-- Show the answer and note it’s from **Portfolio Analysis** and uses your holdings.
-
-**5. Goal planning example (≈1 min)**  
-- In **Chat**, ask something like: *“I want to build a 6-month emergency fund. I’m conservative with risk. How do I start?”*  
-- Show the answer. Briefly say that the assistant considers your goal, timeline, and risk (goal planning + risk-aware behavior).
-
-**6. Wrap-up (≈30 s)**  
-- Show one response that includes the **Disclaimer** at the bottom.  
-- Summarize: multi-agent routing, RAG, real-time market data, portfolio analysis, goal planning with risk in mind.
-
-### Recording tips
-
-- **Length**: Aim for 5–10 minutes; you can go a bit under if you’re concise.  
-- **Audio**: Speak clearly; one sentence per use case is enough (“This is the Market Overview tab with live indices.”).  
-- **Cursor**: Move the cursor to buttons/tabs you click so the viewer can follow.  
-- **Pace**: Pause 1–2 seconds after each question so the answer loads before you move on.
-
-After uploading, replace **\[Demo video link\]** at the top of this section with the actual URL.
 
 ## Disclaimer
 
